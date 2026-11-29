@@ -320,7 +320,7 @@ python aux-python\bootstrap.py --all
 native\bin\CodeForge.exe
 ```
 
-The control center starts the Java server, waits for readiness, and opens the console. A portable Temurin JDK 17 is downloaded automatically if no JDK 17+ is installed.
+The control center starts the Java server, waits for readiness, and opens the console. A portable Temurin JDK 17 is downloaded automatically if no JDK 17+ is installed. If 8765 is already taken, the server advances to the next free port (up to 8784) and prints the URL it actually bound; on Linux and macOS open that URL instead of the hard-coded one below.
 
 ### Linux
 

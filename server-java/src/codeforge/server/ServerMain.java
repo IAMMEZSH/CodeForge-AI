@@ -49,13 +49,35 @@ public final class ServerMain {
             System.err.println("[codeforge] warning: chat/debug endpoints will return an error");
         }
 
+        int preferredPort = port;
         server = null;
-        try {
-            server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 64);
-        } catch (IOException ex) {
-            System.err.println("[codeforge] cannot bind 127.0.0.1:" + port + " -> " + ex.getMessage());
-            System.err.println("[codeforge] another CodeForge server may already be running.");
+        for (int candidate = preferredPort; candidate <= preferredPort + 19 && candidate <= 65535; ++candidate) {
+            try {
+                server = HttpServer.create(new InetSocketAddress("127.0.0.1", candidate), 64);
+                port = candidate;
+                break;
+            } catch (IOException ex) {
+                String message = String.valueOf(ex.getMessage());
+                boolean busy = ex instanceof java.net.BindException
+                        || message.contains("Address already in use")
+                        || message.contains("in use")
+                        || message.contains("已在使用");
+                if (!busy) {
+                    System.err.println("[codeforge] cannot bind 127.0.0.1:" + candidate + " -> " + ex.getMessage());
+                    System.exit(3);
+                }
+                System.err.println("[codeforge] port " + candidate
+                        + " is in use, trying " + (candidate + 1));
+            }
+        }
+        if (server == null) {
+            System.err.println("[codeforge] no free port in "
+                    + preferredPort + ".." + (preferredPort + 19));
             System.exit(3);
+        }
+        if (port != preferredPort) {
+            System.out.println("[codeforge] port " + preferredPort
+                    + " is busy, switched to " + port);
         }
 
         final HttpServer boundServer = server;

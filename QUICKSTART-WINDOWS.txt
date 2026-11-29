@@ -12,6 +12,9 @@ CodeForge AI 1.2.2 — Windows quick start
        native\bin\CodeForge.exe
 
    It starts the local server on http://127.0.0.1:8765 and opens the console.
+   If 8765 is already in use the server retries 8766-8784, binds the first
+   free port and prints the URL it actually bound; use the URL from the
+   [codeforge] log or the CODEFORGE_SERVER_READY line in that case.
    Closing the window keeps CodeForge in the tray; use the tray menu to exit.
 
    Windows 11 ARM64 runs this x64 bundle under the built-in x64 emulation.

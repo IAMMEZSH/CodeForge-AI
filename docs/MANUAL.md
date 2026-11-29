@@ -589,7 +589,7 @@ Startup sequence:
 
 1. The client locates the project root (config.json + server-java).
 2. It finds a JDK: portable `native/jdk/*` first, then system `java`.
-3. It spawns `java --add-modules jdk.httpserver -jar server-java/build/CodeForgeServer.jar --root <root> --port 8765`.
+3. It spawns `java --add-modules jdk.httpserver -jar server-java/build/CodeForgeServer.jar --root <root> --port 8765` (the server itself advances to the next free port when 8765 is occupied; see 4.2).
 4. It polls the health endpoint until ready, then optionally opens Edge.
 5. On exit from the tray, it terminates the server process tree.
 
@@ -609,6 +609,12 @@ A healthy start prints:
 [codeforge] api         : http://127.0.0.1:8765/api/status
 CODEFORGE_SERVER_READY http://127.0.0.1:8765
 ```
+
+If port 8765 is already occupied, the server does not fail: it logs
+`port 8765 is in use, trying 8766`, binds the next free port in
+8765–8784, and every URL in the log plus the `CODEFORGE_SERVER_READY`
+line carry the port that was actually bound. An explicit `--port` is a
+starting point, not a hard requirement.
 
 If the C++ core is missing, the server still starts but prints a warning and
 chat/debug/run return a JSON error. Rebuild with `bootstrap.py --all`.
@@ -1885,7 +1891,7 @@ produces a `config_warning` in `status`, but startup continues with defaults.
 
 | Key | Default | Meaning |
 |---|---|---|
-| `port` | `8765` | Parsed into the core status, **but the Java server port comes from its `--port` argument**. Use `bootstrap.py --run --port` or pass `--port` to the jar. |
+| `port` | `8765` | Parsed into the core status, **but the Java server port comes from its `--port` argument**. Use `bootstrap.py --run --port` or pass `--port` to the jar. When that port is busy the server advances to the next free port (up to +19) and reports the bound port in its log and `CODEFORGE_SERVER_READY` line. |
 
 ### 11.4 `memory` section
 
@@ -2106,7 +2112,7 @@ python aux-python/bootstrap.py [--jdk] [--build] [--all] [--run] [--selftest] [-
 | `--all` | JDK + build + self-test (default when no flag is given) |
 | `--run` | Start the Java server (execs Java) |
 | `--selftest` | Run the core self-test |
-| `--port N` | Server port for `--run` (default 8765) |
+| `--port N` | Starting port for `--run` (default 8765); the server moves to the next free port when it is occupied |
 
 Build outputs:
 
