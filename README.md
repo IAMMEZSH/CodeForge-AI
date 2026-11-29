@@ -1,3 +1,9 @@
+> **强制更新 · 旧版全部吊销（2026-11-29）**
+> 本仓库只授权、只支持最新官方版本 **CodeForge-AI v1.2.2**。所有旧版本、旧安装包、旧源码快照、镜像、改名版与修改版一律视为**非官方盗版副本**，不提供任何更新、联网服务、兼容或技术支持。请立即删除旧版，只从本仓库官方 Releases 获取最新版。详见 [REVOCATION.md](REVOCATION.md)。
+>
+> **Forced update: only the latest official build is licensed or supported. All older builds, mirrors, rebrands and modified copies are unauthorized/pirated and receive no updates, network services, compatibility or support.**
+
+
 <div align="center">
 
 # CodeForge AI
